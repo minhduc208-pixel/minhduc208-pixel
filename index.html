@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HSA & THPT Planner Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <p class="badge">LỘ TRÌNH CHUẨN HÓA 2024 - 2028</p>
+        <h1>Thiết kế kế hoạch học HSA & ôn tốt nghiệp THPT theo đúng thứ tự</h1>
+        <p>
+          Nhập thông tin theo từng bước như các nền tảng học tập chính thống: chọn môn trọng tâm,
+          chọn thời gian thi, chọn tổ hợp 4 môn + mục HSA riêng, sau đó mới nhận phương án học cá nhân.
+        </p>
+      </div>
+    </header>
+
+    <main class="container page">
+      <section class="panel">
+        <h2>Bước 1 · Chọn môn học nhập trước</h2>
+        <div class="grid two">
+          <label>
+            Môn học trọng tâm
+            <select id="primarySubject"></select>
+          </label>
+          <label>
+            Năm xét tuyển
+            <select id="admissionYear"></select>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Bước 2 · Chọn thời gian bắt đầu thi</h2>
+        <div class="grid two">
+          <label>
+            Ngày bắt đầu kỳ thi
+            <input id="examDate" type="date" />
+          </label>
+          <label>
+            Số giờ tự học mỗi tuần
+            <input id="studyHours" type="number" min="6" max="56" value="18" />
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Bước 3 · Chọn tổ hợp môn (đúng 4 môn) + mục HSA</h2>
+        <p class="muted">Hãy chọn chính xác 4 môn từ dữ liệu môn thi tốt nghiệp, và chọn 1 định hướng HSA riêng.</p>
+        <div id="subjectPool" class="subject-pool"></div>
+        <label class="mt16">
+          Mục HSA chuyên biệt
+          <select id="hsaTrack"></select>
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2>Bước 4 · Mã ngành mục tiêu</h2>
+        <label>
+          Mã ngành
+          <select id="majorCode"></select>
+        </label>
+      </section>
+
+      <section class="panel action">
+        <button id="buildPlan">Tạo phương án học cá nhân</button>
+        <p id="message" class="muted"></p>
+      </section>
+
+      <section class="panel" id="resultPanel" hidden>
+        <h2>Phương án học đề xuất</h2>
+        <p id="metaLine" class="muted"></p>
+        <div id="strategyCards" class="strategy-cards"></div>
+        <h3>Checklist triển khai tuần này</h3>
+        <ul id="checklist" class="checklist"></ul>
+      </section>
+    </main>
+
+    <footer class="container footer">© 2026 HSA & THPT Planner Pro</footer>
+    <script src="script.js"></script>
+  </body>
+</html>
