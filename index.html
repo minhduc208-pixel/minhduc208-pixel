@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HSA & THPT Smart Prep 360</title>
+    <title>HSA & THPT Planner Pro</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -14,81 +14,78 @@
   </head>
   <body>
     <header class="hero">
-      <div class="hero__overlay"></div>
-      <div class="container hero__content">
-        <p class="badge">ĐỊNH HƯỚNG CHIẾN LƯỢC 2024 - 2027</p>
-        <h1>HSA & Ôn thi tốt nghiệp THPT hiệu quả theo từng môn, từng mã ngành</h1>
+      <div class="container">
+        <p class="badge">LỘ TRÌNH CHUẨN HÓA 2024 - 2028</p>
+        <h1>Thiết kế kế hoạch học HSA & ôn tốt nghiệp THPT theo đúng thứ tự</h1>
         <p>
-          Nền tảng tổng hợp lộ trình học cá nhân hóa, bám sát chuẩn đánh giá năng lực
-          HSA và cấu trúc đề thi tốt nghiệp THPT. Mục tiêu: học chắc, ôn đúng, tăng điểm
-          bền vững và sẵn sàng cạnh tranh học bổng/đề tài KHKT cấp cao.
+          Nhập thông tin theo từng bước như các nền tảng học tập chính thống: chọn môn trọng tâm,
+          chọn thời gian thi, chọn tổ hợp 4 môn + mục HSA riêng, sau đó mới nhận phương án học cá nhân.
         </p>
-        <div class="hero__stats">
-          <div><strong>63+</strong><span>Chuyên đề bám đề</span></div>
-          <div><strong>12</strong><span>Môn/kỹ năng cốt lõi</span></div>
-          <div><strong>100%</strong><span>Theo dõi tiến độ cá nhân</span></div>
-        </div>
       </div>
     </header>
 
-    <main class="container layout">
-      <section class="panel controls">
-        <h2>Tùy chỉnh kế hoạch học</h2>
-        <div class="controls__grid">
+    <main class="container page">
+      <section class="panel">
+        <h2>Bước 1 · Chọn môn học nhập trước</h2>
+        <div class="grid two">
+          <label>
+            Môn học trọng tâm
+            <select id="primarySubject"></select>
+          </label>
           <label>
             Năm xét tuyển
-            <select id="yearSelect"></select>
+            <select id="admissionYear"></select>
           </label>
-          <label>
-            Mã ngành mục tiêu
-            <select id="majorSelect"></select>
-          </label>
-          <label>
-            Số giờ tự học / tuần
-            <input id="hoursInput" type="number" min="6" max="56" value="18" />
-          </label>
-          <button id="buildPlanBtn">Tạo kế hoạch cá nhân</button>
         </div>
       </section>
 
       <section class="panel">
-        <h2>Chiến lược theo từng môn</h2>
-        <div id="subjectTabs" class="tabs"></div>
-        <article id="subjectContent" class="subject-card"></article>
+        <h2>Bước 2 · Chọn thời gian bắt đầu thi</h2>
+        <div class="grid two">
+          <label>
+            Ngày bắt đầu kỳ thi
+            <input id="examDate" type="date" />
+          </label>
+          <label>
+            Số giờ tự học mỗi tuần
+            <input id="studyHours" type="number" min="6" max="56" value="18" />
+          </label>
+        </div>
       </section>
 
       <section class="panel">
-        <h2>Roadmap theo mã ngành (cập nhật theo năm)</h2>
-        <p id="majorMeta" class="muted"></p>
-        <div id="majorRoadmap" class="roadmap"></div>
+        <h2>Bước 3 · Chọn tổ hợp môn (đúng 4 môn) + mục HSA</h2>
+        <p class="muted">Hãy chọn chính xác 4 môn từ dữ liệu môn thi tốt nghiệp, và chọn 1 định hướng HSA riêng.</p>
+        <div id="subjectPool" class="subject-pool"></div>
+        <label class="mt16">
+          Mục HSA chuyên biệt
+          <select id="hsaTrack"></select>
+        </label>
       </section>
 
       <section class="panel">
-        <h2>Checklist ôn tập hiệu quả cá nhân</h2>
+        <h2>Bước 4 · Mã ngành mục tiêu</h2>
+        <label>
+          Mã ngành
+          <select id="majorCode"></select>
+        </label>
+      </section>
+
+      <section class="panel action">
+        <button id="buildPlan">Tạo phương án học cá nhân</button>
+        <p id="message" class="muted"></p>
+      </section>
+
+      <section class="panel" id="resultPanel" hidden>
+        <h2>Phương án học đề xuất</h2>
+        <p id="metaLine" class="muted"></p>
+        <div id="strategyCards" class="strategy-cards"></div>
+        <h3>Checklist triển khai tuần này</h3>
         <ul id="checklist" class="checklist"></ul>
-        <div class="progress-wrap">
-          <div class="progress-bar"><span id="progressBar"></span></div>
-          <p id="progressText" class="muted"></p>
-        </div>
-      </section>
-
-      <section class="panel highlight">
-        <h2>Cam kết chất lượng học thuật</h2>
-        <p>
-          Mô hình học này mô phỏng cách làm việc của các đội tuyển chất lượng cao:
-          <strong>học sâu kiến thức nền</strong>, <strong>luyện đề chuẩn hóa</strong>,
-          <strong>phản biện - sửa sai theo dữ liệu</strong>, và <strong>ứng dụng liên môn</strong>
-          để mở rộng tiềm năng nghiên cứu KHKT cấp quốc gia/quốc tế.
-        </p>
       </section>
     </main>
 
-    <footer class="container footer">
-      <p>
-        © 2026 HSA & THPT Smart Prep 360 · Thiết kế học tập định hướng kết quả thực chất.
-      </p>
-    </footer>
-
+    <footer class="container footer">© 2026 HSA & THPT Planner Pro</footer>
     <script src="script.js"></script>
   </body>
 </html>
