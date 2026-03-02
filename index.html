@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HSA & THPT Smart Prep 360</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__overlay"></div>
+      <div class="container hero__content">
+        <p class="badge">ĐỊNH HƯỚNG CHIẾN LƯỢC 2024 - 2027</p>
+        <h1>HSA & Ôn thi tốt nghiệp THPT hiệu quả theo từng môn, từng mã ngành</h1>
+        <p>
+          Nền tảng tổng hợp lộ trình học cá nhân hóa, bám sát chuẩn đánh giá năng lực
+          HSA và cấu trúc đề thi tốt nghiệp THPT. Mục tiêu: học chắc, ôn đúng, tăng điểm
+          bền vững và sẵn sàng cạnh tranh học bổng/đề tài KHKT cấp cao.
+        </p>
+        <div class="hero__stats">
+          <div><strong>63+</strong><span>Chuyên đề bám đề</span></div>
+          <div><strong>12</strong><span>Môn/kỹ năng cốt lõi</span></div>
+          <div><strong>100%</strong><span>Theo dõi tiến độ cá nhân</span></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container layout">
+      <section class="panel controls">
+        <h2>Tùy chỉnh kế hoạch học</h2>
+        <div class="controls__grid">
+          <label>
+            Năm xét tuyển
+            <select id="yearSelect"></select>
+          </label>
+          <label>
+            Mã ngành mục tiêu
+            <select id="majorSelect"></select>
+          </label>
+          <label>
+            Số giờ tự học / tuần
+            <input id="hoursInput" type="number" min="6" max="56" value="18" />
+          </label>
+          <button id="buildPlanBtn">Tạo kế hoạch cá nhân</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Chiến lược theo từng môn</h2>
+        <div id="subjectTabs" class="tabs"></div>
+        <article id="subjectContent" class="subject-card"></article>
+      </section>
+
+      <section class="panel">
+        <h2>Roadmap theo mã ngành (cập nhật theo năm)</h2>
+        <p id="majorMeta" class="muted"></p>
+        <div id="majorRoadmap" class="roadmap"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Checklist ôn tập hiệu quả cá nhân</h2>
+        <ul id="checklist" class="checklist"></ul>
+        <div class="progress-wrap">
+          <div class="progress-bar"><span id="progressBar"></span></div>
+          <p id="progressText" class="muted"></p>
+        </div>
+      </section>
+
+      <section class="panel highlight">
+        <h2>Cam kết chất lượng học thuật</h2>
+        <p>
+          Mô hình học này mô phỏng cách làm việc của các đội tuyển chất lượng cao:
+          <strong>học sâu kiến thức nền</strong>, <strong>luyện đề chuẩn hóa</strong>,
+          <strong>phản biện - sửa sai theo dữ liệu</strong>, và <strong>ứng dụng liên môn</strong>
+          để mở rộng tiềm năng nghiên cứu KHKT cấp quốc gia/quốc tế.
+        </p>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <p>
+        © 2026 HSA & THPT Smart Prep 360 · Thiết kế học tập định hướng kết quả thực chất.
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
